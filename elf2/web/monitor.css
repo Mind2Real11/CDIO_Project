@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light dark;
+  --background: #eef3f5;
+  --panel: #fff;
+  --ink: #172c34;
+  --secondary: #50666f;
+  --line: #d5e1e5;
+  --good: #146448;
+  --good-bg: #e5f5ec;
+  --bad: #934220;
+  --bad-bg: #faede6;
+  --action: #146448;
+  --action-text: #fff;
+  background: var(--background);
+  color: var(--ink);
+  font: 15px/1.55 "Microsoft YaHei UI", "Noto Sans CJK SC", "PingFang SC", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #121c21;
+    --panel: #1b282e;
+    --ink: #e5eef1;
+    --secondary: #a8bbc2;
+    --line: #365057;
+    --good: #a2e5bf;
+    --good-bg: #213f36;
+    --bad: #ffbc9f;
+    --bad-bg: #493026;
+    --action: #a2e5bf;
+    --action-text: #10251e;
+  }
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, p, dl, dd { margin: 0; }
+[hidden] { display: none !important; }
+[data-access="local"] #login-panel, [data-access="local"] .page-header nav { display: none; }
+.monitor { width: min(1140px, 100%); margin-inline: auto; padding: clamp(14px, 3.6vw, 36px); }
+.page-header, .panel-heading, .detail > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 15px;
+}
+.page-header { margin-bottom: 18px; }
+.section-name { color: var(--secondary); font-size: 13px; }
+h1 { font-size: clamp(25px, 5vw, 38px); line-height: 1.25; }
+h2 { font-size: 16px; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 15px; }
+a { color: var(--good); }
+button, input { background: var(--panel); color: var(--ink); font: inherit; }
+button { border: 1px solid var(--line); padding: 7px 12px; border-radius: 7px; cursor: pointer; }
+button:disabled { cursor: wait; }
+button[type="submit"] { background: var(--action); color: var(--action-text); border-color: transparent; }
+.panel { min-width: 0; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; }
+.login { padding: 20px; width: min(420px, 100%); }
+.login form { display: grid; gap: 7px; margin-block: 13px 9px; }
+.login input { width: 100%; border: 1px solid var(--line); border-radius: 7px; padding: 9px 11px; }
+.error { color: var(--bad); }
+.connections { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 650;
+}
+.badge[data-tone="good"] { color: var(--good); background: var(--good-bg); }
+.badge[data-tone="bad"] { color: var(--bad); background: var(--bad-bg); }
+.monitor-grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 13px; align-items: start; }
+.status-column { display: grid; gap: 13px; }
+.panel-heading { padding: 12px 15px; }
+.detail { padding: 0 15px 12px; }
+.detail > div { padding-block: 5px; }
+dt { color: var(--secondary); }
+dd { overflow-wrap: anywhere; }
+.video-stage { position: relative; aspect-ratio: 4/3; max-height: 480px; overflow: hidden; background: #14272c; }
+.video-stage img, .video-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.video-stage img { object-fit: contain; }
+.video-stage canvas { pointer-events: none; }
+.video-stage p { position: absolute; inset: 0; display: grid; place-content: center; background: #14272c; color: #e3f1f0; padding: 10px; text-align: center; }
+.event-panel { margin-top: 13px; }
+table { width: 100%; text-align: left; border-collapse: collapse; table-layout: fixed; }
+th, td { border-top: 1px solid var(--line); padding: 8px 12px; font-size: 13px; overflow-wrap: anywhere; }
+th { color: var(--secondary); }
+th:nth-child(3) { width: 16%; }
+th:last-child { width: 37%; }
+td:first-child, #door-time, #recognition-time { font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+  .monitor-grid { grid-template-columns: minmax(0, 1fr); }
+  .status-column { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 510px) {
+  .status-column { grid-template-columns: minmax(0, 1fr); }
+  :root { font-size: 14px; }
+  th, td { padding-inline: 6px; }
+}

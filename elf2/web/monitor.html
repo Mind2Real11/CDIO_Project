@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>实时监控 · 智能门锁</title>
+  <link rel="stylesheet" href="/monitor.css">
+  <script src="/monitor.js" defer></script>
+</head>
+<body data-access="admin">
+  <main class="monitor">
+    <header class="page-header">
+      <div>
+        <p class="section-name">智能门锁</p>
+        <h1>实时监控</h1>
+      </div>
+      <nav aria-label="门锁页面">
+        <a href="/">人脸管理</a>
+        <button id="logout" type="button" hidden>退出登录</button>
+      </nav>
+    </header>
+
+    <section id="login-panel" class="panel login">
+      <h2>管理员登录</h2>
+      <form id="login-form">
+        <label for="password">门锁管理员密码</label>
+        <input id="password" type="password" inputmode="numeric" autocomplete="current-password" required>
+        <button type="submit">打开监控</button>
+      </form>
+      <p id="login-error" class="error" role="alert"></p>
+    </section>
+
+    <div id="monitor-content" hidden>
+      <div class="connections" aria-label="设备连接状态">
+        <span id="elf2-status" class="badge">ELF2 · 正在连接</span>
+        <span id="esp-status" class="badge">ESP32 · 等待状态</span>
+      </div>
+      <div class="monitor-grid">
+        <section class="panel video-panel">
+          <div class="panel-heading"><h2>摄像头画面</h2></div>
+          <div class="video-stage" id="video-stage">
+            <img id="video" alt="ELF2 摄像头实时画面">
+            <canvas id="overlay" aria-hidden="true"></canvas>
+            <p id="video-message">等待摄像头画面</p>
+          </div>
+        </section>
+        <div class="status-column">
+          <section class="panel">
+            <div class="panel-heading"><h2>识别结果</h2><span id="recognition-status" class="badge">等待画面</span></div>
+            <dl class="detail">
+              <div><dt>识别人员</dt><dd id="person">—</dd></div>
+              <div><dt>识别时间</dt><dd id="recognition-time">—</dd></div>
+            </dl>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><h2>开锁执行</h2></div>
+            <dl class="detail">
+              <div><dt>执行结果</dt><dd id="door-result">等待识别</dd></div>
+              <div><dt>触发时间</dt><dd id="door-time">—</dd></div>
+              <div><dt>门扇状态</dt><dd>未监测</dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+
+      <section class="panel event-panel">
+        <div class="panel-heading"><h2>最近事件</h2></div>
+        <table>
+          <thead><tr><th scope="col">时间</th><th scope="col">人员</th><th scope="col">识别</th><th scope="col">执行结果</th></tr></thead>
+          <tbody id="events"><tr><td colspan="4">暂无事件</td></tr></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

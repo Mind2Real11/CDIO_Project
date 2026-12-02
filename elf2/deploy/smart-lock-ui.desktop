@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=智能门锁监控
+Comment=在开发板屏幕上显示门锁实时状态
+Exec=/home/elf/smart_lock/source/smart_clock/deploy/monitor-kiosk.sh
+Terminal=false
+StartupNotify=false
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=5

@@ -1,18 +1,14 @@
 #include <Arduino.h>
-
-constexpr uint8_t IO_PIN = 19;  
+#include "lock_controller.h"
 
 void setup()
 {
-    pinMode(IO_PIN, OUTPUT);    // 配置为输出
-    digitalWrite(IO_PIN, LOW);  // 初始为低电平
+    Serial.begin(115200);
+    vStartLockController();
 }
 
 void loop()
 {
-    digitalWrite(IO_PIN, HIGH); // 输出高电平
-    delay(500);                // 保持 500 毫秒
-
-    digitalWrite(IO_PIN, LOW);  // 输出低电平
-    delay(500);                // 保持 500 毫秒
+    vPollLockController();
+    delay(2);
 }

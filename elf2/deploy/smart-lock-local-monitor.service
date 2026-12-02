@@ -1,0 +1,15 @@
+[Unit]
+Description=Smart lock read-only local monitor
+After=smart-lock.service
+Wants=smart-lock.service
+
+[Service]
+Type=simple
+Environment=SMART_LOCK_WEB_MODE=local-monitor
+Environment=SMART_LOCK_WEB_PORT=19484
+ExecStart=/usr/bin/python3 /home/elf/smart_lock/source/smart_clock/web/server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target
